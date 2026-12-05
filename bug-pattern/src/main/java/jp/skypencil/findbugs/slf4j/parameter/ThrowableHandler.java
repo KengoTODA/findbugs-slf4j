@@ -19,7 +19,9 @@ public class ThrowableHandler {
     }
   }
 
-  /** @return true if given Item is throwable */
+  /**
+   * @return true if given Item is throwable
+   */
   public boolean checkThrowable(Item stackItem) {
     try {
       JavaClass typeOfStack = stackItem.getJavaClass();

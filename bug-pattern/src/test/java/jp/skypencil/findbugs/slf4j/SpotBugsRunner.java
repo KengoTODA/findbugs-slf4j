@@ -1,6 +1,7 @@
 package jp.skypencil.findbugs.slf4j;
 
 import edu.umd.cs.findbugs.BugCollection;
+import edu.umd.cs.findbugs.config.UserPreferences;
 import edu.umd.cs.findbugs.test.AnalysisRunner;
 import java.nio.file.Path;
 import javax.annotation.Nonnull;
@@ -37,6 +38,6 @@ public class SpotBugsRunner {
     if (runner == null) {
       throw new IllegalStateException("Please call this performAnalysis() method in test method");
     }
-    return runner.run(paths).getBugCollection();
+    return runner.run(UserPreferences.createDefaultUserPreferences(), paths).getBugCollection();
   }
 }

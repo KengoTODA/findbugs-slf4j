@@ -2,6 +2,14 @@
 
 This changelog follows [Keep a Changelog v1.0.0](https://keepachangelog.com/en/1.0.0/).
 
+## Unreleased
+
+### Changed
+
+- Bump build plugins, SpotBugs, JUnit, Mockito, SLF4J, and the SonarQube plugin API to current releases
+- Compile the SpotBugs plugin for Java 17, and the SonarQube plugin for Java 21
+- Run GitHub Actions integration tests against SLF4J 1.7.36, 2.0.20, and 2.1.0-alpha1 on Java 21
+
 ## 1.5.0 - 2019-07-04
 
 ### Added

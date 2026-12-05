@@ -8,6 +8,10 @@
   <artifactId>sonar-findbugs-slf4j-plugin</artifactId>
   <name>findbugs-slf4j sonar plugin</name>
   <packaging>sonar-plugin</packaging>
+  <properties>
+    <!-- SonarJava 9 and the plugin API it compiles against require Java 21. -->
+    <maven.compiler.release>21</maven.compiler.release>
+  </properties>
   <dependencyManagement>
     <dependencies>
       <dependency>
@@ -22,7 +26,7 @@
       <plugin>
         <groupId>org.sonarsource.sonar-packaging-maven-plugin</groupId>
         <artifactId>sonar-packaging-maven-plugin</artifactId>
-        <version>1.21.0.505</version>
+        <version>2.1.1.13105</version>
         <extensions>true</extensions>
         <configuration>
           <pluginName>FindBugsSlf4j</pluginName>
@@ -69,15 +73,28 @@
       <artifactId>guava</artifactId>
     </dependency>
     <dependency>
-      <groupId>org.sonarsource.sonarqube</groupId>
+      <groupId>org.sonarsource.api.plugin</groupId>
       <artifactId>sonar-plugin-api</artifactId>
-      <version>7.9.1</version><!-- LTS release -->
+      <version>14.3.0.5639</version>
       <scope>provided</scope>
     </dependency>
     <dependency>
       <groupId>org.sonarsource.java</groupId>
       <artifactId>sonar-java-plugin</artifactId>
-      <version>5.13.1.18282</version>
+      <version>9.0.0.60184</version>
+      <scope>provided</scope>
+    </dependency>
+    <!-- SpotBugs brings Log4j at runtime. SonarQube already provides it, and the packaging plugin rejects bundling it. -->
+    <dependency>
+      <groupId>org.apache.logging.log4j</groupId>
+      <artifactId>log4j-api</artifactId>
+      <version>2.26.1</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.logging.log4j</groupId>
+      <artifactId>log4j-core</artifactId>
+      <version>2.26.1</version>
       <scope>provided</scope>
     </dependency>
   </dependencies>
