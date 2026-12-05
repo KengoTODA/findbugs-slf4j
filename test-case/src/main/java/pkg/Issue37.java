@@ -1,6 +1,8 @@
 package pkg;
 
-/** @see https://github.com/KengoTODA/findbugs-slf4j/issues/37 */
+/**
+ * @see https://github.com/KengoTODA/findbugs-slf4j/issues/37
+ */
 public class Issue37 {
   String method() {
     String[] strings = {};

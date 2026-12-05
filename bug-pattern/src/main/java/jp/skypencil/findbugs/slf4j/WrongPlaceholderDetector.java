@@ -26,8 +26,10 @@ import org.apache.bcel.classfile.Method;
 @CustomUserValue
 public class WrongPlaceholderDetector extends AbstractDetectorForParameterArray {
   private static final Pattern PLACEHOLDER_PATTERN = Pattern.compile("(.?)(\\\\\\\\)*\\{\\}");
+
   /** Called method, index of argument for log message, and expected placeholders */
   private Table<Method, Integer, List<PotentialPlaceHolderMismatch>> potentialPlaceHolderMismatch;
+
   /** Called method, index of argument for log message, and expected placeholders */
   private Table<Method, Integer, List<PotentialSignOnlyFormat>> potentialSignOnlyFormat;
 
@@ -149,7 +151,9 @@ public class WrongPlaceholderDetector extends AbstractDetectorForParameterArray 
     return bug;
   }
 
-  /** @return true if given formatString is valid */
+  /**
+   * @return true if given formatString is valid
+   */
   private boolean verifyFormat(@Nonnull String formatString) {
     CodepointIterator iterator = new CodepointIterator(formatString);
     while (iterator.hasNext()) {
