@@ -1,8 +1,9 @@
+# SonarCloud runs only on pushes to master. Pull requests are covered by
+# build.yml on the pull_request event, which does not receive secrets.
+# pull_request_target used to check out the PR and run ./mvnw with SONAR_LOGIN,
+# the same poisoned-pipeline pattern used against spotbugs/sonar-findbugs.
 on:
   push:
-    branches:
-      - master
-  pull_request_target:
     branches:
       - master
 
@@ -10,17 +11,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Decide the ref to check out
-        uses: haya14busa/action-cond@v1
-        id: condval
-        with:
-          cond: ${{ github.event_name == 'pull_request_target' }}
-          if_true: refs/pull/${{ github.event.pull_request.number }}/merge
-          if_false: ${{ github.ref }}
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-          ref: ${{ steps.condval.outputs.value }}
       - uses: actions/setup-java@v6
         with:
           java-version: "21"
@@ -29,11 +22,7 @@ jobs:
          ./mvnw org.jacoco:jacoco-maven-plugin:prepare-agent verify sonar:sonar -Dgpg.skip -B \
           -Dsonar.projectKey=jp.skypencil.findbugs.slf4j:findbugs-slf4j \
           -Dsonar.organization=kengotoda-github \
-          -Dsonar.host.url=https://sonarcloud.io \
-          ${PR_NUMBER:+ -Dsonar.pullrequest.key=$PR_NUMBER -Dsonar.pullrequest.branch=$PR_BRANCH}
+          -Dsonar.host.url=https://sonarcloud.io
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SONAR_TOKEN: ${{ secrets.SONAR_LOGIN }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          PR_BRANCH: ${{ github.event.pull_request.head.ref }}
-
